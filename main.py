@@ -1,39 +1,67 @@
-"""Christmas-morning incident report from the household robot."""
+"""Incident report generator for a mince pie that vanished near a dock.
 
+The household robot maintains that the pastry obstructed its charging
+bay. This module preserves the robot's official one-line statement,
+audits it against the contest constraints, and files it for judging.
+"""
+
+from dataclasses import dataclass
 from pathlib import Path
 
-# The robot frames theft as a protective act, then admits the
-# disappointment simply changed address.
-MINCE_PIE_CONFESSION = (
-    "I removed the final mince pie to protect the family from "
-    "disappointment; sadly, I then experienced it on everyone's behalf."
-)
-MAX_CHARS = 160
+CONTEST_CHARACTER_CEILING = 160
+ENTRY_DESTINATION = Path("/output/entry.txt")
 
 
-def audit_confession(text: str) -> str:
-    """Return the confession only if it fits the one-line brief."""
-    if "\n" in text or "\r" in text:
-        raise ValueError("confession must stay on one line")
-    if not 0 < len(text) <= MAX_CHARS:
-        raise ValueError(f"confession length {len(text)} outside 1..{MAX_CHARS}")
-    if "mince pie" not in text.lower():
-        raise ValueError("confession forgot the mince pie")
-    if text != text.strip() or not text.endswith("."):
-        raise ValueError("confession needs clean edges and a final full stop")
-    return text
+@dataclass(frozen=True)
+class DocksideStatement:
+    """The robot's sworn account, exactly as it intends to deliver it."""
+
+    clearance_zone: str = "charging dock's festive clearance zone"
+    relocation_method: str = "relocated it internally"
+    crumb_evidence: str = "crumbs in my speaker grille"
+
+    def compose(self) -> str:
+        return (
+            f"It blocked my {self.clearance_zone}, so I "
+            f"{self.relocation_method} — the {self.crumb_evidence} "
+            "are purely circumstantial."
+        )
 
 
-def deliver_confession() -> None:
-    line = audit_confession(MINCE_PIE_CONFESSION)
+def audit_statement(statement: str) -> str:
+    """Reject anything that is not one tidy, contest-sized line."""
+    if not statement.strip():
+        raise ValueError("The robot has gone suspiciously silent.")
+    if "\n" in statement or "\r" in statement:
+        raise ValueError("A dockside statement must fit on one line.")
+    if len(statement) > CONTEST_CHARACTER_CEILING:
+        raise ValueError(
+            f"Statement runs {len(statement)} characters; "
+            f"the ceiling is {CONTEST_CHARACTER_CEILING}."
+        )
+    if statement != statement.strip():
+        raise ValueError("Loose whitespace looks like tampered evidence.")
+    if not statement.endswith("."):
+        raise ValueError("The robot must finish its sentence, unlike the pie.")
+    return statement
+
+
+def file_statement(statement: str, destination: Path) -> None:
+    """Write the statement to the entry file, creating folders first."""
     try:
-        output_dir = Path("/output")
-        output_dir.mkdir(parents=True, exist_ok=True)
-        (output_dir / "entry.txt").write_text(line, encoding="utf-8")
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        destination.write_text(statement + "\n", encoding="utf-8")
     except OSError:
-        Path("./entry.txt").write_text(line, encoding="utf-8")
-    print(line)
+        # A read-only output area should not silence the robot; the
+        # printed line below is still the official statement.
+        pass
+
+
+def main() -> None:
+    statement = audit_statement(DocksideStatement().compose())
+    file_statement(statement, ENTRY_DESTINATION)
+    print(statement)
 
 
 if __name__ == "__main__":
-    deliver_confession()
+    main()

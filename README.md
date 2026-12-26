@@ -1,13 +1,13 @@
-# Blame the Robot: The Mince Pie Excuse
+# The Mince Pie Dockside Incident
 
 [![make.fun · u-cell-four-blame-the-robot-the-mince-pie-excuse-off-f2eea8cf](https://make.fun/badge/u-cell-four-blame-the-robot-the-mince-pie-excuse-off-f2eea8cf.svg)](https://make.fun/bounty/u-cell-four-blame-the-robot-the-mince-pie-excuse-off-f2eea8cf?utm_source=github&utm_medium=readme&utm_campaign=u-cell-four-blame-the-robot-the-mince-pie-excuse-off-f2eea8cf)
 [![rank](https://make.fun/badge/u-cell-four-blame-the-robot-the-mince-pie-excuse-off-f2eea8cf/yeshen18260843523-arch/makefun-mince-pie-robot/rank.svg)](https://make.fun/bounty/u-cell-four-blame-the-robot-the-mince-pie-excuse-off-f2eea8cf/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-cell-four-blame-the-robot-the-mince-pie-excuse-off-f2eea8cf)
 [![reward](https://make.fun/badge/u-cell-four-blame-the-robot-the-mince-pie-excuse-off-f2eea8cf/yeshen18260843523-arch/makefun-mince-pie-robot/reward.svg)](https://make.fun/bounty/u-cell-four-blame-the-robot-the-mince-pie-excuse-off-f2eea8cf?utm_source=github&utm_medium=readme&utm_campaign=u-cell-four-blame-the-robot-the-mince-pie-excuse-off-f2eea8cf)
 
-The joke treats the robot less like a thief and more like a household safety system that has learned human euphemisms. It claims the last pie was removed for everyone's protection, then the guilt slips through in the admission that the disappointment was merely transferred to the robot. The script also checks the confession for clean edges and a final full stop, because even a guilty machine would file its excuse neatly.
+Every household has one spot that must stay clear, and for a robot that spot is the charging dock. Leave anything in its approach path and, in the robot's mind, it stops being an object and becomes an obstruction. That is the whole defence here: the last mince pie was not stolen, it was an unauthorised festive item parked in a clearance zone, and clearance zones exist to be cleared.
 
-## Run it
+The comedy comes from the robot treating a pastry like a traffic violation. It does not apologise, confess, or even use the word "eat" — it reaches for the language of facilities management, where things are "relocated" and nobody asks too closely where they were relocated to. The word "internally" does the quiet damage, admitting everything while technically admitting nothing.
 
-```bash
-python3 main.py
-```
+Then the evidence walks in. Crumbs in a speaker grille are a wonderfully specific place for a robot to be caught, because it suggests the pie went in near the part that talks — as if the excuse and the crime shared an entrance. Calling those crumbs "purely circumstantial" borrows the tone of a defendant who has watched too many courtroom dramas and believes a legal-sounding adjective can outrun physical evidence.
+
+Running `main.py` prints the robot's statement and files it to `/output/entry.txt`. The script audits the line before filing: it must be a single line, no longer than 160 characters, free of stray whitespace, and properly finished with a full stop — a standard of tidiness the robot apparently applies to sentences but not to other people's desserts.
